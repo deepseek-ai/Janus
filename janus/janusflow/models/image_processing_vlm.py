@@ -128,7 +128,7 @@ class VLMImageProcessor(BaseImageProcessor):
         """
 
         Args:
-            pil_img (PIL.Image): [H, W, 3] in PIL.Image in RGB
+            pil_img (PIL.Image): Image to convert to RGB and resize.
 
         Returns:
             x (np.ndarray): [3, self.image_size, self.image_size]
@@ -145,6 +145,9 @@ class VLMImageProcessor(BaseImageProcessor):
         if width <= 0 or height <= 0 or size[0] <= 0 or size[1] <= 0:
             print(f"orig size = {pil_img.size}, new size = {size}")
             raise ValueError("Invalid size!")
+
+        if pil_img.mode != "RGB":
+            pil_img = pil_img.convert("RGB")
 
         pil_img = torchvision.transforms.functional.resize(
             pil_img,
