@@ -302,6 +302,11 @@ class VLChatProcessor(ProcessorMixin):
         # add image tokens to the input_ids
         image_token_mask: torch.BoolTensor = input_ids == self.image_id
         image_indices = image_token_mask.nonzero()
+        image_count = len(images) if images is not None else 0
+        if len(image_indices) != image_count:
+            raise ValueError(
+                f"Found {len(image_indices)} image placeholders but received {image_count} images."
+            )
         input_ids, num_image_tokens = self.add_image_token(
             image_indices=image_indices,
             input_ids=input_ids,
